@@ -46,11 +46,8 @@ INSTALLED_APPS = [
     'django.contrib.humanize',
 ]
 
-import dj_database_url
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -84,10 +81,14 @@ WSGI_APPLICATION = 'proyecto_prestamos.wsgi.application'
 # Database
 
 DATABASES = {
-    'default': dj_database_url.config(
-        default='postgresql://admin_prestamos:admin1234@localhost:5432/db_prestamos',
-        conn_max_age=600
-    )
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'db_prestamos',      
+        'USER': 'admin_prestamos',    
+        'PASSWORD': 'admin1234',      
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
 }
 
 
@@ -126,8 +127,6 @@ NUMBER_GROUPING = 3
 # Static files 
 
 STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
