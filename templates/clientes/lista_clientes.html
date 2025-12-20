@@ -8,7 +8,7 @@
 <div class="card mb-4">
     <div class="card-body">
         <form method="get" class="row g-3">
-            <div class="col-md-6">
+    <div class="col-md-5">
                 <label for="q" class="form-label">Buscar Cliente</label>
                 <input type="text" class="form-control" id="q" name="q" 
                        value="{{ query|default:'' }}" placeholder="Nombre, apellido, documento o email...">
@@ -24,7 +24,7 @@
                     {% endfor %}
                 </select>
             </div>
-            <div class="col-md-2 d-flex align-items-end">
+            <div class="col-md-3 d-flex align-items-end">
                 <button type="submit" class="btn btn-primary me-2">
                     <i class="bi bi-search"></i> Buscar
                 </button>

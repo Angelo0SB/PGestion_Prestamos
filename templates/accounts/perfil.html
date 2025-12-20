@@ -19,7 +19,30 @@
                     
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="{{ form.nombre_completo.id_for_label }}" class="form-label">
+                            <label class="form-label font-weight-bold text-primary">Usuario</label>
+                            <input type="text" class="form-control bg-light" value="{{ user.username }}" readonly>
+                            <div class="form-text small">Nombre de usuario del sistema</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label font-weight-bold">
+                                {{ form.email.label }}
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.email.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text small">Email asociado a la cuenta</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label for="{{ form.nombre_completo.id_for_label }}" class="form-label font-weight-bold">
                                 {{ form.nombre_completo.label }}
                             </label>
                             {{ form.nombre_completo }}
@@ -31,70 +54,39 @@
                                 </div>
                             {% endif %}
                         </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label for="{{ form.email.id_for_label }}" class="form-label">
-                                {{ form.email.label }}
-                            </label>
-                            {{ form.email }}
-                            {% if form.email.help_text %}
-                                <div class="form-text">{{ form.email.help_text }}</div>
-                            {% endif %}
-                            {% if form.email.errors %}
-                                <div class="text-danger">
-                                    {% for error in form.email.errors %}
-                                        <small>{{ error }}</small>
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
-                        </div>
                     </div>
+                    
+                    <hr class="my-4">
                     
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <label for="{{ form.perfil.id_for_label }}" class="form-label">
-                                {{ form.perfil.label }}
-                            </label>
-                            {{ form.perfil }}
-                            {% if form.perfil.errors %}
-                                <div class="text-danger">
-                                    {% for error in form.perfil.errors %}
-                                        <small>{{ error }}</small>
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
+                            <label class="form-label text-muted small text-uppercase">Fecha de Registro</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-calendar"></i></span>
+                                <input type="text" class="form-control bg-white" value="{{ user.date_joined|date:'d/m/Y H:i' }}" readonly>
+                            </div>
                         </div>
                         
                         <div class="col-md-6 mb-3">
-                            <label class="form-label">Usuario</label>
-                            <input type="text" class="form-control" value="{{ user.username }}" readonly>
-                            <div class="form-text">Nombre de usuario del sistema</div>
+                            <label class="form-label text-muted small text-uppercase">Último Acceso</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-clock-history"></i></span>
+                                <input type="text" class="form-control bg-white" value="{{ user.last_login|date:'d/m/Y H:i' }}" readonly>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Fecha de Registro</label>
-                            <input type="text" class="form-control" value="{{ user.date_joined|date:'d/m/Y H:i' }}" readonly>
-                        </div>
-                        
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Último Acceso</label>
-                            <input type="text" class="form-control" value="{{ user.last_login|date:'d/m/Y H:i' }}" readonly>
-                        </div>
-                    </div>
-                    
-                    <div class="d-flex justify-content-between">
-                        <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-warning">
-                            <i class="bi bi-key"></i> Cambiar Contraseña
+                
+                    <div class="mt-4 d-flex justify-content-between align-items-center">
+                        <a href="{% url 'accounts:cambiar_password' %}" class="btn btn-warning shadow-sm">
+                            <i class="bi bi-key-fill"></i> Cambiar Contraseña
                         </a>
                         
-                        <div>
-                            <a href="{% url 'prestamos:dashboard' %}" class="btn btn-secondary me-2">
+                        <div class="d-flex gap-2">
+                            <a href="{% url 'prestamos:dashboard' %}" class="btn btn-secondary shadow-sm me-2">
                                 <i class="bi bi-arrow-left"></i> Volver
                             </a>
-                            <button type="submit" class="btn btn-primary">
-                                <i class="bi bi-check"></i> Guardar Cambios
+                            <button type="submit" class="btn btn-primary shadow-sm px-4">
+                                <i class="bi bi-save"></i> Guardar Cambios
                             </button>
                         </div>
                     </div>

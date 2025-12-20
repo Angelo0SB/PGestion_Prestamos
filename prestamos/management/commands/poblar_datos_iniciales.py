@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from prestamos.models import MetodoPago, TasaInteres
 from clientes.models import TipoDocumento
-from accounts.models import Perfil
+from accounts.models import Usuario
 
 
 class Command(BaseCommand):
@@ -62,36 +62,6 @@ class Command(BaseCommand):
                     )
                     if created:
                         self.stdout.write(f'✅ Creada tasa de interés: {tasa.nombre}')
-
-                # Crear perfiles de usuario
-                perfiles = [
-                    {
-                        'nombre': 'Administrador',
-                        'puede_crear_prestamos': True,
-                        'puede_registrar_pagos': True,
-                        'puede_ver_reportes': True,
-                    },
-                    {
-                        'nombre': 'Gestor de Préstamos',
-                        'puede_crear_prestamos': True,
-                        'puede_registrar_pagos': True,
-                        'puede_ver_reportes': False,
-                    },
-                    {
-                        'nombre': 'Cajero',
-                        'puede_crear_prestamos': False,
-                        'puede_registrar_pagos': True,
-                        'puede_ver_reportes': False,
-                    },
-                ]
-                
-                for perfil_data in perfiles:
-                    perfil, created = Perfil.objects.get_or_create(
-                        nombre=perfil_data['nombre'],
-                        defaults=perfil_data
-                    )
-                    if created:
-                        self.stdout.write(f'✅ Creado perfil: {perfil.nombre}')
 
             self.stdout.write(
                 self.style.SUCCESS(

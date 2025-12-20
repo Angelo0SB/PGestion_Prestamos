@@ -610,7 +610,6 @@ def eliminar_tasa_interes(request, pk):
     """
     tasa = get_object_or_404(TasaInteres, pk=pk)
     
-    # Verificar si la tasa está siendo usada en algún préstamo
     prestamos_con_tasa = Préstamo.objects.filter(tasa_interes=tasa).count()
     
     if request.method == 'POST':

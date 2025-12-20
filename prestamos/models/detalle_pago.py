@@ -10,7 +10,7 @@ class DetallePago(TimestampModel):
     a una Cuota específica del PlanPago.
     """
     pago = models.ForeignKey(
-        'prestamos.Pago', 
+        'prestamos.Pago',
         on_delete=models.CASCADE, 
         related_name="detalles",
         verbose_name="Pago"

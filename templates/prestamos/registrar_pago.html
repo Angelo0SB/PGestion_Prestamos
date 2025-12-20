@@ -218,7 +218,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         for (let i = 0; i < numeroCuotas && i < cuotasData.length; i++) {
             const cuota = cuotasData[i];
-            // Asegurar que saldo sea un número válido
             const saldoNum = typeof cuota.saldo === 'number' ? cuota.saldo : parseFloat(cuota.saldo);
             if (!isNaN(saldoNum)) {
                 total += saldoNum;

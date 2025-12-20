@@ -24,9 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-uba_v#-88(&d(j(cf7(7=s*ta2battdf&u(vh&66d1xxb0ikv2'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True 
+DEBUG = False
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'tu-dominio.com']  
+ALLOWED_HOSTS = ['*']  
 
 
 # Application definition
@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'clientes.apps.ClientesConfig',
     'prestamos.apps.PrestamosConfig',
+    'django.contrib.humanize',
 ]
 
 MIDDLEWARE = [
@@ -118,6 +119,9 @@ TIME_ZONE = 'America/Lima'
 USE_I18N = True
 
 USE_TZ = True
+
+USE_THOUSAND_SEPARATOR = True
+NUMBER_GROUPING = 3
 
 
 # Static files 

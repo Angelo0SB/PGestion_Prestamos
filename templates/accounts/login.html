@@ -33,7 +33,6 @@
 
                     <div class="mb-3">
                         <label for="{{ form.username.id_for_label }}" class="form-label">Correo Electrónico:</label>
-                        <!-- Usamos form.username porque LoginView espera 'username' por defecto, aunque sea nuestro email -->
                         <input type="email" name="{{ form.username.name }}" id="{{ form.username.id_for_label }}" class="form-control" required autofocus>
                     </div>
 

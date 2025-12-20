@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from prestamos.models import Préstamo, Pago, PlanPago, DetallePago, MetodoPago, TasaInteres
 from clientes.models import Cliente, Direccion, TipoDocumento
-from accounts.models import Usuario, Perfil
+from accounts.models import Usuario
 
 
 class Command(BaseCommand):
@@ -83,11 +83,6 @@ class Command(BaseCommand):
                 usuario_count = Usuario.objects.filter(is_superuser=False).count()
                 Usuario.objects.filter(is_superuser=False).delete()
                 self.stdout.write(f'✅ Eliminados {usuario_count} usuarios (se mantuvieron los superusuarios)')
-
-                # 11. Eliminar perfiles
-                perfil_count = Perfil.objects.count()
-                Perfil.objects.all().delete()
-                self.stdout.write(f'✅ Eliminados {perfil_count} perfiles')
 
             self.stdout.write(
                 self.style.SUCCESS(

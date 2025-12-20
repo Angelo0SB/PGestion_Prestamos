@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserChangeForm
-from .models import Usuario, Perfil
+from .models import Usuario
 
 class UsuarioForm(UserChangeForm):
     """
@@ -9,7 +9,7 @@ class UsuarioForm(UserChangeForm):
     
     class Meta:
         model = Usuario
-        fields = ['nombre_completo', 'email', 'perfil']
+        fields = ['nombre_completo', 'email']
         widgets = {
             'nombre_completo': forms.TextInput(attrs={
                 'class': 'form-control',
@@ -19,21 +19,13 @@ class UsuarioForm(UserChangeForm):
                 'class': 'form-control',
                 'placeholder': 'correo@ejemplo.com'
             }),
-            'perfil': forms.Select(attrs={
-                'class': 'form-select'
-            })
         }
         labels = {
             'nombre_completo': 'Nombre Completo',
             'email': 'Correo Electrónico',
-            'perfil': 'Perfil de Usuario'
         }
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Hacer que el email sea de solo lectura
         self.fields['email'].widget.attrs['readonly'] = True
         self.fields['email'].help_text = 'El correo electrónico no se puede cambiar.'
-        
-        # Filtrar solo perfiles activos
-        self.fields['perfil'].queryset = Perfil.objects.all().order_by('nombre')

@@ -18,7 +18,7 @@ class Préstamo(TimestampModel):
         ('Pendiente', 'Pendiente de Desembolso'), 
         ('Activo', 'Activo'),
         ('En Atraso', 'En Atraso'),
-        ('Pagado', 'Pagado Completamente'),
+        ('Pagado', 'Pagado'),
         ('Cancelado', 'Cancelado'), 
     ]
     FRECUENCIA_PAGO_CHOICES = [

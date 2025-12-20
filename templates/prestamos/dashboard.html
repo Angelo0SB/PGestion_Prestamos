@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load humanize %}
 
 {% block title %}Dashboard - {{ block.super }}{% endblock %}
 
@@ -88,7 +89,7 @@
             </div>
             <div class="card-body">
                 <div class="text-center">
-                    <h2 class="text-primary">S/ {{ monto_total_prestado|floatformat:2 }}</h2>
+                    <h2 class="text-primary">S/ {{ monto_total_prestado|floatformat:2|intcomma }}</h2>
                     <p class="text-muted">Total de préstamos otorgados</p>
                 </div>
             </div>
@@ -102,7 +103,7 @@
             </div>
             <div class="card-body">
                 <div class="text-center">
-                    <h2 class="text-success">S/ {{ monto_total_pagado|floatformat:2 }}</h2>
+                    <h2 class="text-success">S/ {{ monto_total_pagado|floatformat:2|intcomma }}</h2>
                     <p class="text-muted">Total de pagos recibidos</p>
                 </div>
             </div>
@@ -116,7 +117,7 @@
             </div>
             <div class="card-body">
                 <div class="text-center">
-                    <h2 class="text-danger">S/ {{ saldo_pendiente_total|floatformat:2 }}</h2>
+                    <h2 class="text-danger">S/ {{ saldo_pendiente_total|floatformat:2|intcomma }}</h2>
                     <p class="text-muted">Total pendiente por cobrar</p>
                 </div>
             </div>

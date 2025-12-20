@@ -125,11 +125,11 @@ class PrestamoForm(forms.ModelForm):
             'frecuencia_pago': forms.Select(attrs={
                 'class': 'form-select'
             }),
-            'fecha_emision': forms.DateInput(attrs={
+            'fecha_emision': forms.DateInput(format='%Y-%m-%d', attrs={
                 'class': 'form-control',
                 'type': 'date'
             }),
-            'fecha_primer_pago': forms.DateInput(attrs={
+            'fecha_primer_pago': forms.DateInput(format='%Y-%m-%d', attrs={
                 'class': 'form-control',
                 'type': 'date'
             }),

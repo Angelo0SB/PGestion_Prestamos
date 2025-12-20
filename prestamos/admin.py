@@ -21,7 +21,7 @@ class CuentaBancariaAdmin(admin.ModelAdmin):
 class PlanPagoInline(admin.TabularInline):
     model = PlanPago
     extra = 0 
-    readonly_fields = ('numero_cuota', 'fecha_vencimiento', 'monto_capital', 'monto_interes', 'monto_total_cuota', 'estado', 'monto_pagado', 'saldo_pendiente', 'fecha_creacion', 'fecha_actualizacion') # Hacerlas de solo lectura aquí
+    readonly_fields = ('numero_cuota', 'fecha_vencimiento', 'monto_capital', 'monto_interes', 'monto_total_cuota', 'estado', 'monto_pagado', 'saldo_pendiente', 'fecha_creacion', 'fecha_actualizacion') 
     can_delete = False 
     ordering = ('numero_cuota',)
 
