@@ -1,0 +1,22 @@
+databases:
+  - name: db_prestamos
+    databaseName: db_prestamos
+    user: admin_prestamos
+    plan: free
+
+services:
+  - type: web
+    name: sistema-prestamos
+    env: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn proyecto_prestamos.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: db_prestamos
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: 4
